@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy 21st Niharika 💜</title>
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Comic Sans MS',cursive;
+  text-align:center;
+  color:#5b21b6;
+  background:linear-gradient(-45deg,#f3e8ff,#e9d5ff,#d8b4fe,#c084fc);
+  background-size:400% 400%;
+  animation:gradient 10s ease infinite;
+}
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.container{margin-top:13%;}
+
+.glow{
+  font-size:3rem;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #e9d5ff;}
+  to{text-shadow:0 0 30px #a855f7;}
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#a855f7;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.1);
+  background:#9333ea;
+}
+
+/* Popup */
+.popup{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.8);
+  background:white;
+  padding:35px;
+  border-radius:25px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.2);
+  z-index:10;
+  animation:pop 0.4s forwards;
+}
+@keyframes pop{
+  to{ transform:translate(-50%,-50%) scale(1); }
+}
+.popup img{
+  width:160px;
+  border-radius:20px;
+}
+.close{
+  margin-top:12px;
+  background:#e9d5ff;
+  color:#5b21b6;
+}
+
+/* Signature */
+.signature{
+  margin-top:15px;
+  font-size:0.9rem;
+  color:#7e22ce;
+  opacity:0.8;
+}
+
+/* 21 Hearts */
+.heart{
+  position:fixed;
+  top:-10px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{ transform:translateY(110vh); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1 class="glow">Happy 21st Birthday Niharika 💜</h1>
+  <p>21 years of brilliance… what a drag 😌</p>
+  <button onclick="openPopup()">Open Your Surprise 🎁</button>
+</div>
+
+<div class="popup" id="popup">
+  <h2>NIHARIKA 🌸</h2>
+  <p>You just unlocked Level 21 ✨</p>
+  <img src="niha.jpeg">
+  <p>“What a drag… but you’re worth celebrating.” 💜</p>
+  <div class="signature">With love, <br> Geetanshi & Pranav 💌</div>
+  <button class="close" onclick="closePopup()">Close</button>
+</div>
+
+<script>
+function openPopup(){
+  document.getElementById("popup").style.display="block";
+}
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+
+/* EXACTLY 21 HEARTS */
+for(let i=0;i<21;i++){
+  let heart=document.createElement("div");
+  heart.innerHTML="💜";
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(20+Math.random()*20)+"px";
+  heart.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
